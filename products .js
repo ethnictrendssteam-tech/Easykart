@@ -1,7 +1,3 @@
-// ShopKart - Products List
-// To add a new product, just copy one block and change id, name, price, img
-// id MUST be unique
-
 const products=[
 {id:1,name:"Men Slim Fit Casual T-Shirt",cat:"Fashion",price:499,old:999,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",rating:"⭐ 4.3 (2.1k)",desc:"100% Premium Cotton, Breathable, Slim Fit.",sizes:["S","M","L","XL","XXL"],sizeLabel:"Select Size"},
 {id:2,name:"Women Floral Summer Dress",cat:"Fashion",price:899,old:1799,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800",rating:"⭐ 4.5 (1.8k)",desc:"Lightweight floral dress, soft fabric.",sizes:["XS","S","M","L","XL"],sizeLabel:"Select Size"},
