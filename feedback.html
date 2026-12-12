@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Reviews - EasyKart</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#f5f5f6;color:#282c3f;padding-bottom:20px}
+header{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ff3e6c}
+.box{background:#fff;border-radius:14px;padding:20px;margin:14px;line-height:1.6}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px;outline:none}
+.wa-btn{width:100%;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:15px;margin-top:14px;border:none}
+.review{border-bottom:1px solid #eee;padding:12px 0}
+.note{background:#fff3cd;border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header>
+<button onclick="history.back()" style="background:none;border:none;font-size:20px">←</button>
+<div class="logo">Easy<span>Kart</span></div>
+</header>
+
+<div class="box">
+  <h2>⭐ Customer Reviews</h2>
+  <p style="color:#666;font-size:14px">Loved EasyKart? Share your experience!</p>
+  <div class="note">Your feedback will be sent to us on WhatsApp for verification, then we will publish it here.</div>
+
+  <label>Your Name *</label>
+  <input id="fbName" placeholder="Ex: Priya Sharma">
+
+  <label>Rating</label>
+  <div id="fbStars" style="font-size:32px">
+    <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+  </div>
+
+  <label>Your Feedback *</label>
+  <textarea id="fbMsg" rows="3" placeholder="Product quality was amazing..."></textarea>
+
+  <button class="wa-btn" onclick="submitFeedback()">💬 Send Feedback on WhatsApp →</button>
+</div>
+
+<div class="box">
+  <h3>What Customers Say</h3>
+  <div id="fbList"></div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "919840623958"; // <-- CHANGE THIS TO YOUR REAL NUMBER
+
+let REVIEWS = [
+  {name:"Priya Sharma", rating:5, msg:"Quality is superb! Delivery in 1 day in Hyderabad. Loved it!", date:"10 Dec 2026"},
+  {name:"Rahul K.", rating:5, msg:"Genuine product, best price. COD available, very easy.", date:"08 Dec 2026"},
+];
+
+let fbRating = 5;
+function setStars(n){
+  fbRating = n;
+  document.querySelectorAll('#fbStars span').forEach((s,i)=> s.style.opacity = i < n ? '1' : '0.3');
+}
+function render(){
+  document.getElementById('fbList').innerHTML = REVIEWS.map(f=>`
+    <div class="review">
+      <b>${f.name}</b> <span style="color:#ff9f00">${'⭐'.repeat(f.rating)}</span>
+      <div style="font-size:12px;color:#888">${f.date}</div>
+      <p style="margin-top:4px">${f.msg}</p>
+    </div>`).join('');
+}
+function submitFeedback(){
+  let name = document.getElementById('fbName').value.trim();
+  let msg = document.getElementById('fbMsg').value.trim();
+  if(!name || !msg){ alert('Please fill Name & Feedback'); return; }
+  if(WHATSAPP_NUMBER === "919840623958" || WHATSAPP_NUMBER.length < 12){
+    alert('Shop owner has not set WhatsApp number yet. Please contact shop directly.');
+    return;
+  }
+  let text = "⭐ NEW FEEDBACK - EasyKart\n\nName: " + name + "\nRating: " + fbRating + "/5\nFeedback: " + msg;
+  let url = "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER + "&text=" + encodeURIComponent(text);
+  window.location.href = url;
+}
+render();
+</script>
+</body>
+</html>
